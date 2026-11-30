@@ -1,11 +1,20 @@
-"""A simple CSV-based electricity billing project."""
+"""A simple CSV-based electricity billing project.
+
+File handling uses only the csv module: csv.reader() for reading and
+csv.writer() with writerow()/writerows() for writing. Every row read from
+the file is a list of strings, so each function works with lists instead of
+dictionaries, and the file is opened with a plain name (no pathlib).
+"""
 
 import csv
-from pathlib import Path
 
-BILL_FILE = Path(__file__).with_name('bills.csv')
+BILL_FILE = 'bills.csv'
+DELIMITER = ','  # optional separator, used by both the reader and the writer
 HEADINGS = ['Bill ID', 'Customer', 'Previous Reading', 'Current Reading',
             'Units', 'Amount (Rs.)']
+
+# Position of each value inside a row returned by csv.reader().
+ID, NAME, PREVIOUS, CURRENT, UNITS, AMOUNT = range(6)
 
 
 def calculate_bill(units):
@@ -18,54 +27,71 @@ def calculate_bill(units):
 
 
 def load_bills():
-    with BILL_FILE.open(newline='', encoding='utf-8') as file:
-        return list(csv.DictReader(file))
+    """Read the file row by row and return the bills as a list of lists."""
+    try:
+        with open(BILL_FILE, 'r', newline='', encoding='utf-8') as file:
+            rows = list(csv.reader(file, delimiter=DELIMITER))
+    except FileNotFoundError:
+        return []
+
+    bills = []
+    for row in rows[1:]:  # rows[0] is the heading row written by the program
+        if row:  # skip the blank line that some editors leave at the end
+            bills.append(row)
+    return bills
+
+
+def save_bills(bills):
+    """Rewrite the whole file (heading row first) after a confirmed change."""
+    with open(BILL_FILE, 'w', newline='', encoding='utf-8') as file:
+        writer = csv.writer(file, delimiter=DELIMITER)
+        writer.writerow(HEADINGS)
+        writer.writerows(bills)
+
+
+def append_bill(bill):
+    """Add one row to the end of the file without disturbing saved records."""
+    with open(BILL_FILE, 'a', newline='', encoding='utf-8') as file:
+        csv.writer(file, delimiter=DELIMITER).writerow(bill)
+
+
+def make_bill(bill_id, name, previous, current):
+    """Build one bill as a list of strings, in the order of HEADINGS."""
+    units = current - previous
+    return [str(bill_id), name, str(previous), str(current), str(units),
+            f'{calculate_bill(units):.2f}']
+
+
+def ensure_bill_file():
+    """Create bills.csv with its heading row when it is missing or empty."""
+    try:
+        with open(BILL_FILE, 'r', newline='', encoding='utf-8') as file:
+            rows = list(csv.reader(file, delimiter=DELIMITER))
+    except FileNotFoundError:
+        rows = []
+
+    if not rows or not rows[0]:
+        save_bills([])
+
+
+def next_bill_id(bills):
+    """One more than the largest bill ID already saved, or 1 when empty."""
+    largest = 0
+    for bill in bills:
+        if int(bill[ID]) > largest:
+            largest = int(bill[ID])
+    return largest + 1
 
 
 def show_bill(bill):
+    """Print every value of one bill next to its heading."""
     print('\n--- Electricity Bill ---')
-    for heading in HEADINGS:
-        print(heading + ': ' + bill[heading])
-
-
-def add_bill():
-    name = input('Customer name: ').strip()
-    if not name:
-        print('Customer name cannot be empty.')
-        return
-
-    readings = read_readings()
-    if readings is None:
-        return
-
-    previous, current = readings
-    bills = load_bills()
-    bill_id = max([int(bill['Bill ID']) for bill in bills], default=0) + 1
-    bill = make_bill(bill_id, name, previous, current)
-    with BILL_FILE.open('a', newline='', encoding='utf-8') as file:
-        csv.DictWriter(file, fieldnames=HEADINGS).writerow(bill)
-    print('Bill saved.')
-    show_bill(bill)
-
-
-def list_bills():
-    bills = load_bills()
-    if not bills:
-        print('No bills saved yet.')
-        return
-
-    print_table(bills)
-
-
-def find_bill():
-    bills = load_bills()
-    index = select_bill(bills)
-    if index is not None:
-        show_bill(bills[index])
+    for index in range(len(HEADINGS)):
+        print(HEADINGS[index] + ': ' + bill[index])
 
 
 def print_table(bills):
-    """Print a compact table for a list of bill dictionaries."""
+    """Print a compact table for a list of bill rows."""
     if not bills:
         print('No matching bills.')
         return
@@ -75,22 +101,8 @@ def print_table(bills):
     print(row_format.format('Bill ID', 'Customer', 'Units', 'Amount (Rs.)'))
     print('-' * 57)
     for bill in bills:
-        print(row_format.format(bill['Bill ID'], bill['Customer'][:24],
-                                bill['Units'], bill['Amount (Rs.)']))
-
-
-def search_customer():
-    """Find bills even if the user enters only part of a name."""
-    name = input('Enter all or part of a customer name: ').strip().lower()
-    if not name:
-        print('Enter at least one letter or character.')
-        return
-
-    matches = []
-    for bill in load_bills():
-        if name in bill['Customer'].lower():
-            matches.append(bill)
-    print_table(matches)
+        print(row_format.format(bill[ID], bill[NAME][:24], bill[UNITS],
+                                bill[AMOUNT]))
 
 
 def read_readings():
@@ -109,36 +121,65 @@ def read_readings():
     return previous, current
 
 
-def make_bill(bill_id, name, previous, current):
-    """Build a bill dictionary using the CSV column names."""
-    units = current - previous
-    return {
-        'Bill ID': str(bill_id),
-        'Customer': name,
-        'Previous Reading': str(previous),
-        'Current Reading': str(current),
-        'Units': str(units),
-        'Amount (Rs.)': f'{calculate_bill(units):.2f}',
-    }
-
-
-def save_bills(bills):
-    """Rewrite the CSV after a confirmed change."""
-    with BILL_FILE.open('w', newline='', encoding='utf-8') as file:
-        writer = csv.DictWriter(file, fieldnames=HEADINGS)
-        writer.writeheader()
-        writer.writerows(bills)
-
-
 def select_bill(bills):
     """Return the position of a bill with the requested ID."""
     bill_id = input('Enter bill ID: ').strip()
     for index in range(len(bills)):
-        if bills[index]['Bill ID'] == bill_id:
+        if bills[index][ID] == bill_id:
             return index
 
     print('Bill not found.')
     return None
+
+
+def add_bill():
+    """Ask for details, calculate the charge and write one new row."""
+    name = input('Customer name: ').strip()
+    if not name:
+        print('Customer name cannot be empty.')
+        return
+
+    readings = read_readings()
+    if readings is None:
+        return
+
+    previous, current = readings
+    bill = make_bill(next_bill_id(load_bills()), name, previous, current)
+    append_bill(bill)
+    print('Bill saved.')
+    show_bill(bill)
+
+
+def list_bills():
+    """Show every saved bill as a table."""
+    bills = load_bills()
+    if not bills:
+        print('No bills saved yet.')
+        return
+
+    print_table(bills)
+
+
+def find_bill():
+    """Show the complete record of one bill."""
+    bills = load_bills()
+    index = select_bill(bills)
+    if index is not None:
+        show_bill(bills[index])
+
+
+def search_customer():
+    """Find bills even if the user enters only part of a name."""
+    name = input('Enter all or part of a customer name: ').strip().lower()
+    if not name:
+        print('Enter at least one letter or character.')
+        return
+
+    matches = []
+    for bill in load_bills():
+        if name in bill[NAME].lower():
+            matches.append(bill)
+    print_table(matches)
 
 
 def correct_bill():
@@ -152,14 +193,14 @@ def correct_bill():
     show_bill(old_bill)
     name = input('Customer name (Enter to keep it): ').strip()
     if not name:
-        name = old_bill['Customer']
+        name = old_bill[NAME]
 
     readings = read_readings()
     if readings is None:
         return
 
     previous, current = readings
-    corrected = make_bill(old_bill['Bill ID'], name, previous, current)
+    corrected = make_bill(old_bill[ID], name, previous, current)
     show_bill(corrected)
     answer = input('Save this correction? (y/n): ').strip().lower()
     if answer != 'y':
@@ -182,10 +223,10 @@ def show_summary():
     total_amount = 0
     highest = bills[0]
     for bill in bills:
-        units = int(bill['Units'])
+        units = int(bill[UNITS])
         total_units += units
-        total_amount += float(bill['Amount (Rs.)'])
-        if units > int(highest['Units']):
+        total_amount += float(bill[AMOUNT])
+        if units > int(highest[UNITS]):
             highest = bill
 
     print('\n--- Billing Summary ---')
@@ -193,7 +234,7 @@ def show_summary():
     print('Total units:', total_units)
     print(f'Total billed: Rs. {total_amount:.2f}')
     print(f'Average bill: Rs. {total_amount / len(bills):.2f}')
-    print(f"Highest usage: {highest['Units']} units (bill {highest['Bill ID']})")
+    print(f'Highest usage: {highest[UNITS]} units (bill {highest[ID]})')
 
 
 def estimate_bill():
@@ -233,7 +274,7 @@ def filter_by_usage():
 
     matches = []
     for bill in load_bills():
-        if int(bill['Units']) >= minimum:
+        if int(bill[UNITS]) >= minimum:
             matches.append(bill)
     print_table(matches)
 
@@ -265,8 +306,7 @@ def more_options():
 
 
 def main():
-    if not BILL_FILE.exists() or BILL_FILE.stat().st_size == 0:
-        save_bills([])
+    ensure_bill_file()
 
     while True:
         print('\n=== Electricity Bill System ===')

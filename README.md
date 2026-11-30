@@ -84,11 +84,13 @@ Rates are applied progressively: only the units in each slab are charged at that
 | --- | --- |
 | [`electricity_bill.py`](electricity_bill.py) | Main Python application. |
 | [`demo_bills.csv`](demo_bills.csv) | Three sample records for a repeatable demonstration. |
-| `bills.csv` | Working file stored beside the script. It is ignored by Git and is the only CSV the program writes to. |
+| `bills.csv` | Working file, created in the folder you run the program from — the script opens the plain name `'bills.csv'`. It is ignored by Git and is the only CSV the program writes to. |
 | [`preparation.md`](preparation.md) | Project notes and CBSE viva preparation. |
 | [`docs/`](docs/) | Terminal captures and the animated SVG banner. |
 
 Each CSV row stores the bill ID, customer name, previous reading, current reading, units used, and amount in rupees. To reset the demo, close the program, back up your working file if needed, and copy `demo_bills.csv` over `bills.csv`.
+
+Only the `csv` module is imported. Records are read with `csv.reader(file)` — each row arrives as a list of strings — and written with `csv.writer(file)` using `writerow()` for a single bill and `writerows()` when the register is rewritten. Every `open()` call passes `newline=''` so no blank lines are added, and the optional `delimiter` is held in one `DELIMITER` constant given to both the reader and the writer (a comma by default). There is no `pathlib` in the program.
 
 ## Viva preparation
 
