@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="286" viewBox="0 0 980 286">
+<rect width="980" height="286" rx="14" fill="#101827"/><path d="M0 14a14 14 0 0 1 14-14h952a14 14 0 0 1 14 14v42H0z" fill="#243247"/>
+<circle cx="26" cy="28" r="6" fill="#ff6b6b"/><circle cx="48" cy="28" r="6" fill="#ffd166"/><circle cx="70" cy="28" r="6" fill="#06d6a0"/>
+<text x="96" y="34" class="title">Electricity Bill System — Billing summary</text><text x="28" y="83" class="line">--- More Billing Tools ---</text><text x="28" y="106" class="line">Choose an option: 3</text><text x="28" y="129" class="line">--- Billing Summary ---</text><text x="28" y="152" class="line">Bills saved: 3</text><text x="28" y="175" class="line">Total units: 480</text><text x="28" y="198" class="line">Total billed: Rs. 2570.00</text><text x="28" y="221" class="line">Average bill: Rs. 856.67</text><text x="28" y="244" class="line">Highest usage: 250 units (bill 3)</text>
+<style>.title{font: bold 18px ui-monospace,monospace;fill:#dce8f5}.line{font: 17px ui-monospace,monospace;fill:#e2e8f0;white-space:pre}</style></svg>
