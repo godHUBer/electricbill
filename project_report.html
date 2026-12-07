@@ -1,0 +1,346 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Electricity Bill Management System — Project File</title>
+<style>
+:root{--navy:#13243a;--blue:#176b87;--mint:#dff4ed;--ink:#182333;--muted:#58677a;--line:#d8e0e9}*{box-sizing:border-box}body{font:15px/1.58 Arial,Helvetica,sans-serif;color:var(--ink);max-width:920px;margin:0 auto;padding:34px 48px}h1,h2,h3{color:var(--navy);line-height:1.2}h1{font-size:34px;margin:.2em 0}h2{font-size:24px;border-bottom:2px solid var(--line);padding-bottom:8px;margin-top:28px}h3{font-size:17px;margin-top:20px}p{margin:9px 0}li{margin:4px 0}table{border-collapse:collapse;width:100%;margin:12px 0 20px;font-size:14px}th{background:var(--navy);color:white;text-align:left}td,th{border:1px solid var(--line);padding:8px 10px;vertical-align:top}tr:nth-child(even) td{background:#f5f8fb}.cover{height:930px;display:flex;flex-direction:column;justify-content:space-between;padding:50px 24px 28px;border:1px solid var(--line);background:linear-gradient(155deg,#f1f8fb,#fff 56%,#eaf6f2)}.kicker{letter-spacing:.16em;text-transform:uppercase;color:var(--blue);font-weight:bold}.cover h1{font-size:46px;max-width:650px}.cover .subtitle{font-size:19px;color:var(--muted)}.fill{display:inline-block;min-width:250px;border-bottom:1px solid #596779;padding:0 5px 5px}.covergrid{display:grid;grid-template-columns:1fr 1fr;gap:18px 34px;margin-top:34px}.coveritem{padding:10px 0;border-bottom:1px solid var(--line)}.school-year{font-weight:bold;color:var(--blue)}.pagebreak{break-before:page;page-break-before:always}.section{margin:24px 0}.note{padding:12px 16px;background:#eef7fa;border-left:4px solid var(--blue)}.signatures{display:grid;grid-template-columns:1fr 1fr;gap:50px;margin-top:65px}.signature{border-top:1px solid #586779;padding-top:8px}.figure{margin:16px 0 24px;break-inside:avoid}.figure img{width:100%;height:auto;border:1px solid var(--line)}.caption{text-align:center;font-size:12px;color:var(--muted)}.code-page{break-before:page;page-break-before:always}.code-page h2{font-size:16px;margin:0 0 10px}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:8.2px/1.26 "DejaVu Sans Mono",Consolas,monospace;background:#f5f7fa;border:1px solid var(--line);padding:12px;color:#152238}.toc{columns:2}.small{font-size:13px;color:var(--muted)}.center{text-align:center}.formula{font:16px/1.5 "DejaVu Sans Mono",monospace;background:#f5f7fa;padding:12px}.toc li{break-inside:avoid}a{color:var(--blue)}@page{size:A4;margin:17mm 16mm 18mm;@bottom-center{content:"Electricity Bill Management System  •  Class XII  |  Page " counter(page);font:9px Arial;color:#687589}}@media print{body{max-width:none;margin:0;padding:0}.cover{height:257mm;break-after:page;page-break-after:always}.no-print{display:none}.section{break-inside:avoid}h2,h3{break-after:avoid}table,.figure{break-inside:avoid}pre{font-size:7.3px}.pagebreak{break-before:page}}
+</style></head><body>
+<div class="cover"><div><div class="kicker">CBSE Class XII · Computer Science Project</div><h1>Electricity Bill<br>Management System</h1><p class="subtitle">A menu-driven Python application for calculating and managing electricity bills using CSV file handling.</p><p class="school-year">Academic Year 2026–2027</p></div><div><div class="covergrid"><div class="coveritem"><b>Submitted by</b><br><span class="fill">[Student Name]</span></div><div class="coveritem"><b>Class &amp; Section</b><br><span class="fill">XII — [Section]</span></div><div class="coveritem"><b>Board Roll Number</b><br><span class="fill">[Roll Number]</span></div><div class="coveritem"><b>School</b><br><span class="fill">[School Name]</span></div><div class="coveritem"><b>Subject</b><br>Computer Science (083)</div><div class="coveritem"><b>Submitted to</b><br><span class="fill">[Teacher’s Name]</span></div></div></div><p class="small">Project file for printed submission · Demonstration required before hard-copy submission · Due: 20 December 2026</p></div>
+<section class="section pagebreak"><h2>Certificate</h2><p>This is to certify that <b>[Student Name]</b> of Class XII, Section <b>[Section]</b>, Board Roll Number <b>[Roll Number]</b>, of <b>[School Name]</b>, has successfully completed the Computer Science project entitled <b>“Electricity Bill Management System”</b> during the academic year 2026–2027.</p><p>The project has been prepared by the student under my guidance and is submitted in partial fulfillment of the requirements for the CBSE Class XII Computer Science practical examination. To the best of my knowledge, the work presented is the student’s own and the project was demonstrated as required.</p><div class="signatures"><div class="signature">Project Teacher<br>Name: __________________________<br>Date: ___________________________</div><div class="signature">External Examiner<br>Name: __________________________<br>Date: ___________________________</div><div class="signature">Principal<br>Name / Signature: ________________</div><div class="signature">School Seal</div></div></section>
+<section class="section pagebreak"><h2>Acknowledgement</h2><p>I express my sincere gratitude to my Computer Science teacher, <b>[Teacher’s Name]</b>, for valuable guidance and encouragement throughout this project. I thank our Principal and <b>[School Name]</b> for providing the facilities and support needed to complete the work.</p><p>I also thank my parents and classmates for their encouragement. I referred to the Python documentation and the learning resources listed in the bibliography while developing and testing this application.</p><p class="center" style="margin-top:50px">[Student Name] · Class XII · [Section]</p></section>
+<section class="section pagebreak"><h2>Contents</h2><ol class="toc"><li>Certificate</li><li>Acknowledgement</li><li>Introduction, objectives and scope</li><li>Hardware and software requirements</li><li>Modules, functions and concepts</li><li>Program design and billing algorithm</li><li>CSV data structure and sample records</li><li>Testing and demonstration procedure</li><li>Output screenshots</li><li>Conclusion and future scope</li><li>Bibliography</li><li>Complete commented source code</li></ol><p class="note"><b>Before printing:</b> Replace all bracketed student/school/teacher fields, confirm the details with your school, and print this HTML from a browser using A4 paper and “Print backgrounds” enabled. Page numbering is generated by print-capable browsers.</p></section>
+<section class="section pagebreak"><h2>1. Introduction</h2><p>The Electricity Bill Management System is a console-based Python application that calculates electricity charges from customer meter readings and stores bill records in a comma-separated values (CSV) file. It provides a menu for creating bills, listing and retrieving records, searching by customer, correcting a bill, viewing a billing summary, estimating a charge without saving it, and filtering records by consumption.</p><p>This project was made to demonstrate how basic programming concepts can be used to automate a familiar record-keeping task. A CSV file was selected so the records remain available after the program closes and can be inspected with a text editor or spreadsheet program.</p><h3>Objectives</h3><ol><li>Accept and validate customer names and non-negative whole-number meter readings.</li><li>Calculate consumption as current reading minus previous reading.</li><li>Apply progressive illustrative rate slabs and a fixed charge consistently.</li><li>Assign sequential bill IDs and store bills persistently in a CSV file.</li><li>Provide bill listing, ID lookup, name search, correction, summary, estimation and usage filtering.</li><li>Use functions, decisions, loops, lists, exception handling and file handling in a readable program.</li></ol><h3>Scope and limitation</h3><p>This is an educational single-user demonstration, not an official utility billing system. The slab rates are sample rates and are not a current tariff for any electricity provider. There is no MySQL database, online payment, authentication or graphical user interface.</p></section>
+<section class="section"><h2>2. Hardware and Software Requirements</h2><table><tr><th>Item</th><th>Requirement / project detail</th></tr><tr><td>Hardware</td><td>Standard desktop or laptop computer; keyboard and display; no special hardware.</td></tr><tr><td>Operating system</td><td>Windows, Linux or macOS with Python 3. Tested in the project workspace using Python 3.11.2 on Linux.</td></tr><tr><td>Programming language</td><td>Python 3 (standard library only).</td></tr><tr><td>IDE / editor</td><td>IDLE, Visual Studio Code, PyCharm, or another Python editor; a terminal is required to run the console interface.</td></tr><tr><td>Python module</td><td><code>csv</code> — included in Python’s standard library; no external package installation is needed.</td></tr><tr><td>Data storage</td><td>Local file named <code>bills.csv</code>, created in the working directory.</td></tr><tr><td>MySQL</td><td>Not used. This project uses CSV file handling; MySQL version is therefore not applicable.</td></tr></table><p><b>Run command:</b> <code>python3 electricity_bill.py</code> (Linux/macOS) or <code>py -3 electricity_bill.py</code> (Windows).</p></section>
+<section class="section"><h2>3. Modules, Functions and Concepts Used</h2><h3>Module</h3><p><code>csv</code>: <code>csv.reader()</code> reads each record as a list of strings; <code>csv.writer()</code>, <code>writerow()</code> and <code>writerows()</code> write headings and bill rows safely, including names containing commas.</p><h3>Important functions</h3><table><tr><th>Function(s)</th><th>Purpose</th></tr><tr><td><code>calculate_bill()</code></td><td>Applies the tiered rates and fixed charge to units.</td></tr><tr><td><code>load_bills()</code>, <code>save_bills()</code>, <code>append_bill()</code>, <code>ensure_bill_file()</code></td><td>Read the CSV, rewrite it after an edit, append a bill, and initialize the file header when needed.</td></tr><tr><td><code>make_bill()</code>, <code>next_bill_id()</code>, <code>show_bill()</code>, <code>print_table()</code></td><td>Construct, number and display bill records.</td></tr><tr><td><code>read_readings()</code>, <code>select_bill()</code></td><td>Validate meter inputs and find a record by bill ID.</td></tr><tr><td><code>add_bill()</code>, <code>list_bills()</code>, <code>find_bill()</code></td><td>Core create, list and ID lookup operations.</td></tr><tr><td><code>search_customer()</code>, <code>correct_bill()</code></td><td>Search names without case sensitivity and update a selected bill after confirmation.</td></tr><tr><td><code>show_summary()</code>, <code>estimate_bill()</code>, <code>filter_by_usage()</code></td><td>Calculate aggregate statistics, estimate without saving, and filter by minimum usage.</td></tr><tr><td><code>more_options()</code>, <code>main()</code></td><td>Display and control the submenu and main application loop.</td></tr></table><h3>Programming concepts</h3><p>Variables and constants; functions and parameters; arithmetic; <code>if</code> conditions; <code>for</code> and <code>while</code> loops; lists and indexing; string methods and f-strings; CSV file handling; exception handling with <code>try</code>/<code>except</code>; and the <code>if __name__ == '__main__'</code> entry point.</p></section>
+<section class="section"><h2>4. Program Design and Billing Algorithm</h2><p><b>Input:</b> customer name, previous meter reading and current meter reading. Readings must be whole numbers, non-negative, and current must be at least previous.</p><p class="formula">Units = Current reading − Previous reading<br>Amount = Rs. 50 + progressive unit charges</p><table><tr><th>Consumption block</th><th>Rate</th></tr><tr><td>First 100 units</td><td>Rs. 4 per unit</td></tr><tr><td>Next 100 units (101–200)</td><td>Rs. 6 per unit</td></tr><tr><td>Above 200 units</td><td>Rs. 8 per unit</td></tr><tr><td>Fixed charge</td><td>Rs. 50 per bill</td></tr></table><p><b>Example:</b> 150 units = 100 × 4 + 50 × 6 + 50 fixed charge = <b>Rs. 750.00</b>. Slabs are progressive, so only the portion in each range uses that range’s rate.</p><p>The program reads saved records at startup and for operations as needed. New records are appended; corrections rewrite the CSV with the header followed by the updated records. Invalid user input is caught or rejected with a message instead of being accepted as a bill.</p></section>
+<section class="section pagebreak"><h2>5. CSV Data Structure</h2><p>The application uses a CSV register, not a relational database. The first row contains column headings; each subsequent row represents one bill. All fields are stored as text in CSV; the program converts numeric fields to integers or floats when calculating summaries.</p><table><tr><th>Column</th><th>Meaning</th><th>Example</th><th>Logical type</th></tr><tr><td>Bill ID</td><td>Sequential record identifier</td><td>2</td><td>Integer (stored as text)</td></tr><tr><td>Customer</td><td>Customer name</td><td>Rohan Das</td><td>Text</td></tr><tr><td>Previous Reading</td><td>Meter reading at previous period</td><td>800</td><td>Integer (stored as text)</td></tr><tr><td>Current Reading</td><td>Meter reading at current period</td><td>950</td><td>Integer (stored as text)</td></tr><tr><td>Units</td><td>Current minus previous reading</td><td>150</td><td>Integer (stored as text)</td></tr><tr><td>Amount (Rs.)</td><td>Calculated charge including fixed fee</td><td>750.00</td><td>Decimal (stored as text)</td></tr></table><p><b>CSV header:</b> <code>Bill ID,Customer,Previous Reading,Current Reading,Units,Amount (Rs.)</code></p><h3>Sample records</h3><table><tr><th>Bill ID</th><th>Customer</th><th>Previous</th><th>Current</th><th>Units</th><th>Amount (Rs.)</th></tr><tr><td>1</td><td>Aditi Sen</td><td>1200</td><td>1280</td><td>80</td><td>370.00</td></tr><tr><td>2</td><td>Rohan Das</td><td>800</td><td>950</td><td>150</td><td>750.00</td></tr><tr><td>3</td><td>Meera Roy</td><td>1500</td><td>1750</td><td>250</td><td>1450.00</td></tr></table></section>
+<section class="section"><h2>6. Testing and Demonstration Procedure</h2><p>The following sample data is supplied in <code>demo_bills.csv</code>. For a repeatable live demonstration, copy it to <code>bills.csv</code> in the project folder before running the program. Do not overwrite any personal working data without a backup.</p><ol><li>Run the program and choose <b>2</b> to list the three sample bills.</li><li>Choose <b>3</b>, enter bill ID <b>2</b>, and verify Rohan Das’s 150-unit bill is Rs. 750.00.</li><li>Choose <b>1</b> and enter Isha Paul, previous reading 1000, current reading 1230. The new record should be bill ID 4, 230 units and Rs. 1290.00.</li><li>Enter option <b>5</b> for More Billing Tools and try name search, correction (confirm with <code>y</code>), summary, estimate and usage filter.</li><li>Exit and run the application again; retrieve the newly added ID to demonstrate that the bill persists in <code>bills.csv</code>.</li></ol><p><b>Test cases:</b> valid readings; current reading less than previous; negative readings; non-integer readings; empty customer name; zero units; slab boundaries at 100 and 200 units; lookup of a missing ID; and searching using a partial, mixed-case name.</p><p class="note">The sample rates are illustrative. Always identify them as project assumptions during the demonstration; they are not an official electricity tariff.</p></section>
+<section class="section pagebreak"><h2>7. Output Screenshots</h2><p>These captures show representative console output from the supplied demo records. The existing list and add captures are included along with additional output captures for the submenu operations.</p><figure class="figure"><img src="docs/list.png" alt="Terminal showing list of demo bills and retrieval of bill ID 2"><figcaption class="caption">Figure 1. Listing bills and retrieving a bill by ID.</figcaption></figure><figure class="figure"><img src="docs/add.png" alt="Terminal showing successful creation of Isha Paul bill"><figcaption class="caption">Figure 2. Adding a bill; 230 units produce Rs. 1290.00.</figcaption></figure></section>
+<section class="section"><h2>Output Screenshots — More Billing Tools</h2><figure class="figure"><img src="docs/report-screenshots/search.svg" alt="Customer search output"><figcaption class="caption">Figure 3. Case-insensitive partial customer-name search.</figcaption></figure><figure class="figure"><img src="docs/report-screenshots/correction.svg" alt="Bill correction output"><figcaption class="caption">Figure 4. Correcting a bill and confirming the save.</figcaption></figure><figure class="figure"><img src="docs/report-screenshots/summary.svg" alt="Billing summary output"><figcaption class="caption">Figure 5. Aggregate bill count, units, charges, average and highest usage.</figcaption></figure><figure class="figure"><img src="docs/report-screenshots/estimate.svg" alt="Estimate output"><figcaption class="caption">Figure 6. Estimating 150 units without saving a record.</figcaption></figure><figure class="figure"><img src="docs/report-screenshots/filter.svg" alt="Usage filter output"><figcaption class="caption">Figure 7. Filtering records for a minimum usage of 200 units.</figcaption></figure></section>
+<section class="section pagebreak"><h2>8. Conclusion and Future Scope</h2><p>The Electricity Bill Management System demonstrates the use of Python functions, conditions, loops, lists, input validation and CSV file handling in a practical application. It calculates electricity consumption and sample charges, maintains a persistent record, and supports common search and reporting operations.</p><p>The application meets its learning objectives as a small educational project. It is not intended for official billing or large-scale customer management. A relational database, user interface, authentication and stronger data validation would be appropriate for a production-quality system.</p><h3>Future improvements</h3><ul><li>Replace CSV storage with SQLite or MySQL and add data integrity constraints.</li><li>Add a graphical user interface and printable/PDF bill generation.</li><li>Add customer profiles, billing dates, payment status and monthly usage history.</li><li>Allow tariff configuration and validate rates against a selected provider’s published tariff.</li><li>Add automated tests and safer backup/recovery for stored data.</li></ul></section>
+<section class="section"><h2>9. Bibliography</h2><ol><li>Python Software Foundation, <i>Python 3 Documentation: csv — CSV File Reading and Writing</i>, https://docs.python.org/3/library/csv.html (accessed 7 December 2026).</li><li>Python Software Foundation, <i>The Python Tutorial</i>, https://docs.python.org/3/tutorial/ (accessed 7 December 2026).</li><li>CBSE, <i>Computer Science (083), Senior Secondary Curriculum and Practical Project Guidelines</i>, Central Board of Secondary Education, https://cbseacademic.nic.in/ (refer to the curriculum applicable to the school’s examination session).</li><li><i>[Add the title, author and edition of the Computer Science textbook prescribed by your school.]</i></li></ol><p class="small">The textbook entry is intentionally left for the student to complete with the exact prescribed book used. Do not list a book or source that was not consulted.</p></section>
+<section class="section"><h2>10. Complete Source Code</h2><p>The following pages reproduce the complete project source file <code>electricity_bill.py</code>. It is also supplied as a separate file in the project folder for running and demonstration.</p></section>
+<section class="code-page"><h2>Source Code — continued (lines 1–58)</h2><pre><code>&quot;&quot;&quot;A simple CSV-based electricity billing project.
+
+File handling uses only the csv module: csv.reader() for reading and
+csv.writer() with writerow()/writerows() for writing. Every row read from
+the file is a list of strings, so each function works with lists instead of
+dictionaries, and the file is opened with a plain name (no pathlib).
+&quot;&quot;&quot;
+
+import csv
+
+BILL_FILE = &#x27;bills.csv&#x27;
+DELIMITER = &#x27;,&#x27;  # optional separator, used by both the reader and the writer
+HEADINGS = [&#x27;Bill ID&#x27;, &#x27;Customer&#x27;, &#x27;Previous Reading&#x27;, &#x27;Current Reading&#x27;,
+            &#x27;Units&#x27;, &#x27;Amount (Rs.)&#x27;]
+
+# Position of each value inside a row returned by csv.reader().
+ID, NAME, PREVIOUS, CURRENT, UNITS, AMOUNT = range(6)
+
+
+def calculate_bill(units):
+    &quot;&quot;&quot;Apply sample rates to each block of units, plus a fixed charge.&quot;&quot;&quot;
+    if units &lt;= 100:
+        return 50 + units * 4
+    if units &lt;= 200:
+        return 50 + 100 * 4 + (units - 100) * 6
+    return 50 + 100 * 4 + 100 * 6 + (units - 200) * 8
+
+
+def load_bills():
+    &quot;&quot;&quot;Read the file row by row and return the bills as a list of lists.&quot;&quot;&quot;
+    try:
+        with open(BILL_FILE, &#x27;r&#x27;, newline=&#x27;&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+            rows = list(csv.reader(file, delimiter=DELIMITER))
+    except FileNotFoundError:
+        return []
+
+    bills = []
+    for row in rows[1:]:  # rows[0] is the heading row written by the program
+        if row:  # skip the blank line that some editors leave at the end
+            bills.append(row)
+    return bills
+
+
+def save_bills(bills):
+    &quot;&quot;&quot;Rewrite the whole file (heading row first) after a confirmed change.&quot;&quot;&quot;
+    with open(BILL_FILE, &#x27;w&#x27;, newline=&#x27;&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+        writer = csv.writer(file, delimiter=DELIMITER)
+        writer.writerow(HEADINGS)
+        writer.writerows(bills)
+
+
+def append_bill(bill):
+    &quot;&quot;&quot;Add one row to the end of the file without disturbing saved records.&quot;&quot;&quot;
+    with open(BILL_FILE, &#x27;a&#x27;, newline=&#x27;&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+        csv.writer(file, delimiter=DELIMITER).writerow(bill)
+
+
+def make_bill(bill_id, name, previous, current):</code></pre></section><section class="code-page"><h2>Source Code — continued (lines 59–116)</h2><pre><code>    &quot;&quot;&quot;Build one bill as a list of strings, in the order of HEADINGS.&quot;&quot;&quot;
+    units = current - previous
+    return [str(bill_id), name, str(previous), str(current), str(units),
+            f&#x27;{calculate_bill(units):.2f}&#x27;]
+
+
+def ensure_bill_file():
+    &quot;&quot;&quot;Create bills.csv with its heading row when it is missing or empty.&quot;&quot;&quot;
+    try:
+        with open(BILL_FILE, &#x27;r&#x27;, newline=&#x27;&#x27;, encoding=&#x27;utf-8&#x27;) as file:
+            rows = list(csv.reader(file, delimiter=DELIMITER))
+    except FileNotFoundError:
+        rows = []
+
+    if not rows or not rows[0]:
+        save_bills([])
+
+
+def next_bill_id(bills):
+    &quot;&quot;&quot;One more than the largest bill ID already saved, or 1 when empty.&quot;&quot;&quot;
+    largest = 0
+    for bill in bills:
+        if int(bill[ID]) &gt; largest:
+            largest = int(bill[ID])
+    return largest + 1
+
+
+def show_bill(bill):
+    &quot;&quot;&quot;Print every value of one bill next to its heading.&quot;&quot;&quot;
+    print(&#x27;\n--- Electricity Bill ---&#x27;)
+    for index in range(len(HEADINGS)):
+        print(HEADINGS[index] + &#x27;: &#x27; + bill[index])
+
+
+def print_table(bills):
+    &quot;&quot;&quot;Print a compact table for a list of bill rows.&quot;&quot;&quot;
+    if not bills:
+        print(&#x27;No matching bills.&#x27;)
+        return
+
+    row_format = &#x27;{:&lt;8} {:&lt;24} {:&gt;8} {:&gt;14}&#x27;
+    print()
+    print(row_format.format(&#x27;Bill ID&#x27;, &#x27;Customer&#x27;, &#x27;Units&#x27;, &#x27;Amount (Rs.)&#x27;))
+    print(&#x27;-&#x27; * 57)
+    for bill in bills:
+        print(row_format.format(bill[ID], bill[NAME][:24], bill[UNITS],
+                                bill[AMOUNT]))
+
+
+def read_readings():
+    &quot;&quot;&quot;Read and validate a pair of meter readings.&quot;&quot;&quot;
+    try:
+        previous = int(input(&#x27;Previous meter reading: &#x27;))
+        current = int(input(&#x27;Current meter reading: &#x27;))
+    except ValueError:
+        print(&#x27;Please enter whole-number meter readings.&#x27;)
+        return None
+</code></pre></section><section class="code-page"><h2>Source Code — continued (lines 117–174)</h2><pre><code>    if previous &lt; 0 or current &lt; previous:
+        print(&#x27;Readings must be non-negative and current cannot be below previous.&#x27;)
+        return None
+
+    return previous, current
+
+
+def select_bill(bills):
+    &quot;&quot;&quot;Return the position of a bill with the requested ID.&quot;&quot;&quot;
+    bill_id = input(&#x27;Enter bill ID: &#x27;).strip()
+    for index in range(len(bills)):
+        if bills[index][ID] == bill_id:
+            return index
+
+    print(&#x27;Bill not found.&#x27;)
+    return None
+
+
+def add_bill():
+    &quot;&quot;&quot;Ask for details, calculate the charge and write one new row.&quot;&quot;&quot;
+    name = input(&#x27;Customer name: &#x27;).strip()
+    if not name:
+        print(&#x27;Customer name cannot be empty.&#x27;)
+        return
+
+    readings = read_readings()
+    if readings is None:
+        return
+
+    previous, current = readings
+    bill = make_bill(next_bill_id(load_bills()), name, previous, current)
+    append_bill(bill)
+    print(&#x27;Bill saved.&#x27;)
+    show_bill(bill)
+
+
+def list_bills():
+    &quot;&quot;&quot;Show every saved bill as a table.&quot;&quot;&quot;
+    bills = load_bills()
+    if not bills:
+        print(&#x27;No bills saved yet.&#x27;)
+        return
+
+    print_table(bills)
+
+
+def find_bill():
+    &quot;&quot;&quot;Show the complete record of one bill.&quot;&quot;&quot;
+    bills = load_bills()
+    index = select_bill(bills)
+    if index is not None:
+        show_bill(bills[index])
+
+
+def search_customer():
+    &quot;&quot;&quot;Find bills even if the user enters only part of a name.&quot;&quot;&quot;
+    name = input(&#x27;Enter all or part of a customer name: &#x27;).strip().lower()
+    if not name:</code></pre></section><section class="code-page"><h2>Source Code — continued (lines 175–232)</h2><pre><code>        print(&#x27;Enter at least one letter or character.&#x27;)
+        return
+
+    matches = []
+    for bill in load_bills():
+        if name in bill[NAME].lower():
+            matches.append(bill)
+    print_table(matches)
+
+
+def correct_bill():
+    &quot;&quot;&quot;Correct a saved bill without changing its ID.&quot;&quot;&quot;
+    bills = load_bills()
+    index = select_bill(bills)
+    if index is None:
+        return
+
+    old_bill = bills[index]
+    show_bill(old_bill)
+    name = input(&#x27;Customer name (Enter to keep it): &#x27;).strip()
+    if not name:
+        name = old_bill[NAME]
+
+    readings = read_readings()
+    if readings is None:
+        return
+
+    previous, current = readings
+    corrected = make_bill(old_bill[ID], name, previous, current)
+    show_bill(corrected)
+    answer = input(&#x27;Save this correction? (y/n): &#x27;).strip().lower()
+    if answer != &#x27;y&#x27;:
+        print(&#x27;No changes saved.&#x27;)
+        return
+
+    bills[index] = corrected
+    save_bills(bills)
+    print(&#x27;Bill updated.&#x27;)
+
+
+def show_summary():
+    &quot;&quot;&quot;Calculate totals and find the bill with the highest usage.&quot;&quot;&quot;
+    bills = load_bills()
+    if not bills:
+        print(&#x27;No bills saved yet.&#x27;)
+        return
+
+    total_units = 0
+    total_amount = 0
+    highest = bills[0]
+    for bill in bills:
+        units = int(bill[UNITS])
+        total_units += units
+        total_amount += float(bill[AMOUNT])
+        if units &gt; int(highest[UNITS]):
+            highest = bill
+
+    print(&#x27;\n--- Billing Summary ---&#x27;)</code></pre></section><section class="code-page"><h2>Source Code — continued (lines 233–290)</h2><pre><code>    print(&#x27;Bills saved:&#x27;, len(bills))
+    print(&#x27;Total units:&#x27;, total_units)
+    print(f&#x27;Total billed: Rs. {total_amount:.2f}&#x27;)
+    print(f&#x27;Average bill: Rs. {total_amount / len(bills):.2f}&#x27;)
+    print(f&#x27;Highest usage: {highest[UNITS]} units (bill {highest[ID]})&#x27;)
+
+
+def estimate_bill():
+    &quot;&quot;&quot;Try the rates without saving a customer record.&quot;&quot;&quot;
+    try:
+        units = int(input(&#x27;Enter expected units: &#x27;))
+    except ValueError:
+        print(&#x27;Enter a whole number.&#x27;)
+        return
+
+    if units &lt; 0:
+        print(&#x27;Units cannot be negative.&#x27;)
+        return
+
+    first = min(units, 100)
+    second = min(max(units - 100, 0), 100)
+    third = max(units - 200, 0)
+    print(&#x27;\n--- Estimated Bill (not saved) ---&#x27;)
+    print(f&#x27;First block: {first} x Rs. 4 = Rs. {first * 4}&#x27;)
+    print(f&#x27;Second block: {second} x Rs. 6 = Rs. {second * 6}&#x27;)
+    print(f&#x27;Third block: {third} x Rs. 8 = Rs. {third * 8}&#x27;)
+    print(&#x27;Fixed charge: Rs. 50&#x27;)
+    print(f&#x27;Total: Rs. {calculate_bill(units):.2f}&#x27;)
+
+
+def filter_by_usage():
+    &quot;&quot;&quot;List bills whose usage meets a minimum number of units.&quot;&quot;&quot;
+    try:
+        minimum = int(input(&#x27;Minimum units to show: &#x27;))
+    except ValueError:
+        print(&#x27;Enter a whole number.&#x27;)
+        return
+
+    if minimum &lt; 0:
+        print(&#x27;Minimum units cannot be negative.&#x27;)
+        return
+
+    matches = []
+    for bill in load_bills():
+        if int(bill[UNITS]) &gt;= minimum:
+            matches.append(bill)
+    print_table(matches)
+
+
+def more_options():
+    while True:
+        print(&#x27;\n--- More Billing Tools ---&#x27;)
+        print(&#x27;1. Search by customer name&#x27;)
+        print(&#x27;2. Correct a saved bill&#x27;)
+        print(&#x27;3. Show billing summary&#x27;)
+        print(&#x27;4. Estimate a bill&#x27;)
+        print(&#x27;5. Filter bills by usage&#x27;)
+        print(&#x27;6. Back to main menu&#x27;)</code></pre></section><section class="code-page"><h2>Source Code — continued (lines 291–331)</h2><pre><code>        choice = input(&#x27;Choose an option: &#x27;).strip()
+        if choice == &#x27;1&#x27;:
+            search_customer()
+        elif choice == &#x27;2&#x27;:
+            correct_bill()
+        elif choice == &#x27;3&#x27;:
+            show_summary()
+        elif choice == &#x27;4&#x27;:
+            estimate_bill()
+        elif choice == &#x27;5&#x27;:
+            filter_by_usage()
+        elif choice == &#x27;6&#x27;:
+            return
+        else:
+            print(&#x27;Choose a number from 1 to 6.&#x27;)
+
+
+def main():
+    ensure_bill_file()
+
+    while True:
+        print(&#x27;\n=== Electricity Bill System ===&#x27;)
+        print(&#x27;1. Add bill\n2. List bills\n3. Find bill by ID\n4. Exit\n5. More billing tools&#x27;)
+        choice = input(&#x27;Choose an option: &#x27;).strip()
+        if choice == &#x27;1&#x27;:
+            add_bill()
+        elif choice == &#x27;2&#x27;:
+            list_bills()
+        elif choice == &#x27;3&#x27;:
+            find_bill()
+        elif choice == &#x27;4&#x27;:
+            print(&#x27;Goodbye!&#x27;)
+            break
+        elif choice == &#x27;5&#x27;:
+            more_options()
+        else:
+            print(&#x27;Choose a number from 1 to 5.&#x27;)
+
+
+if __name__ == &#x27;__main__&#x27;:
+    main()</code></pre></section>
+</body></html>
